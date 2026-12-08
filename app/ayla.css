@@ -391,3 +391,4 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .vp>section:has(>.mv-track){padding-left:0!important;padding-right:0!important}
 .vp[data-pg="marina-village"] .mv-ctop{padding-top:14px}
 .vp[data-pg="marina-village"] .mv-meta{margin-bottom:6px}
+.vp[data-pg="marina-village"] .mv-meta{margin-right:-10px}
