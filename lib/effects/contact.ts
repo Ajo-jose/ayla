@@ -4,7 +4,7 @@ export default function contact() {
 (function(){var hdr=document.getElementById('hdr'),sc=null;
 function onScroll(){var s=(window.scrollY||0)>60;if(s!==sc){sc=s;hdr.style.setProperty('--tint',s?'linear-gradient(to bottom, rgba(0, 95, 155, 0.8), rgba(0, 95, 155, 0))':'linear-gradient(to bottom, rgba(0, 95, 155, 0.3), rgba(0, 95, 155, 0))')}}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}addEventListener('resize',fit);fit();
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}addEventListener('resize',fit);fit();
 var f=document.getElementById('c2-form'),ok=document.getElementById('c2-ok'),er=document.getElementById('c2-err');
 f.addEventListener('submit',function(e){e.preventDefault();var bad=false;[].forEach.call(f.querySelectorAll('[required]'),function(el){var b=!el.checkValidity();el.closest('.c2-ln').classList.toggle('c2-bad',b);el.setAttribute('aria-invalid',b);bad=bad||b});
 if(!document.getElementById('f-agree').checked)bad=true;ok.hidden=bad;er.hidden=!bad;if(!bad)f.reset()});

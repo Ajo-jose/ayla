@@ -2,7 +2,7 @@
 export default function article() {
 var off=[];function on(t,f,o){addEventListener(t,f,o);off.push(function(){removeEventListener(t,f,o)})}
 var hdr=document.getElementById('hdr'),sc=null;function onScroll(){var s=(window.scrollY||0)>60;if(s!==sc){sc=s;hdr.style.setProperty('--tint',s?'linear-gradient(to bottom, rgba(0, 95, 155, 0.8), rgba(0, 95, 155, 0))':'linear-gradient(to bottom, rgba(0, 95, 155, 0.3), rgba(0, 95, 155, 0))')}}on('scroll',onScroll,{passive:true});onScroll();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}on('resize',fit);fit();
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}on('resize',fit);fit();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}})},{threshold:.15});
 function curs(root){root.addEventListener('pointermove',function(e){var m=e.target.closest&&e.target.closest('.nw-img');if(!m)return;var r=m.getBoundingClientRect(),z=r.width/m.offsetWidth||1;m.style.setProperty('--x',((e.clientX-r.left)/z)+'px');m.style.setProperty('--y',((e.clientY-r.top)/z)+'px')})}
 var h=document.getElementById('dt-h1');h.innerHTML=h.textContent.split(' ').map(function(w,i){return '<span class="dt-w" style="transition-delay:'+(i*.035)+'s">'+w+'</span>'}).join(' ');

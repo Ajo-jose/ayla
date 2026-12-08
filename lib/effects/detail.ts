@@ -6,7 +6,7 @@ function docOn(t,f,o){document.addEventListener(t,f,o);off.push(function(){docum
 function IO(a,b){var o=new IntersectionObserver(a,b);obs.push(o);return o}
 function T(f,ms){var id=setTimeout(f,ms);timers.push(id);return id}
 var hdr=document.getElementById('hdr'),sc=null;function hdrScroll(){var s=(window.scrollY||0)>60;if(s!==sc){sc=s;hdr.style.setProperty('--tint',s?'linear-gradient(to bottom, rgba(0, 95, 155, 0.8), rgba(0, 95, 155, 0))':'linear-gradient(to bottom, rgba(0, 95, 155, 0.3), rgba(0, 95, 155, 0))')}}addEventListener('scroll',hdrScroll,{passive:true});hdrScroll();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}addEventListener('resize',fit);fit();
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}addEventListener('resize',fit);fit();
 var io=IO(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.vp-rv,.vp-ri').forEach(function(el){io.observe(el)});
 var toast=document.getElementById('vp-toast'),tt;window.say=function(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1800)};
 
