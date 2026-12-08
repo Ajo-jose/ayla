@@ -39,8 +39,7 @@ function CardEl({ c, i }: { c: Card; i: number }) {
   return (
     <a className="mv-card vp-rv" style={{ ["--d" as string]: i, ["--torn" as string]: c.torn } as React.CSSProperties} href="#">
       <div className="mv-ctop">
-        <div className="mv-meta"><span className="mv-cat">{c.cat}</span>{c.bt && <span className={`mv-badge ${c.bc}`}>{c.bt}</span>}</div>
-        <h3>{c.t}</h3>
+                <h3>{c.t}</h3>
         <span className="mv-rule" aria-hidden="true" />
         <dl className="mv-info">
           <dt><Clock aria-hidden="true" /><span className="sw-sr">Hours</span></dt><dd>{c.hrs[0]}<br />{c.hrs[1]}</dd>
