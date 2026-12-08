@@ -342,3 +342,10 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .vp>section:not(:first-of-type):not([data-screen-label="Reach Ayla Oasis"]):not([data-screen-label="Floorplans"]):not([data-screen-label="Cross-link banner"]):not([data-screen-label="Enquire"]):not([data-screen-label="Marina Village"]):not([data-screen-label="Golf & Beach Club"]):not([data-screen-label="Find Ayla Oasis"]):not([data-screen-label="Interactive map"]){padding-left:0!important;padding-right:0!important}
 .vp>section:not(:first-of-type):not([data-screen-label="Reach Ayla Oasis"]):not([data-screen-label="Floorplans"]):not([data-screen-label="Cross-link banner"]):not([data-screen-label="Enquire"]):not([data-screen-label="Marina Village"]):not([data-screen-label="Golf & Beach Club"]):not([data-screen-label="Find Ayla Oasis"]):not([data-screen-label="Interactive map"])>*{zoom:.92;width:1312px;max-width:1312px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
 .vp>section{overflow-x:clip}
+.vp>section[data-screen-label="Floorplans"],.vp>section[data-screen-label="Cross-link banner"],.vp>section[data-screen-label="Marina Village"],.vp>section[data-screen-label="Enquire"],.vp>section[data-screen-label="Interactive map"]{padding-left:0!important;padding-right:0!important}
+.vp>section[data-screen-label="Floorplans"]>*:not(video),.vp>section[data-screen-label="Cross-link banner"]>*:not(video),.vp>section[data-screen-label="Marina Village"]>*:not(video),.vp>section[data-screen-label="Enquire"]>*:not(video),.vp>section[data-screen-label="Interactive map"]>*:not(video){zoom:.92;width:1312px;max-width:1312px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+.vp>section[data-screen-label="Reach Ayla Oasis"],.vp>section[data-screen-label="Golf & Beach Club"]{padding-left:116px!important;padding-right:116px!important}
+.vp>section[data-screen-label="Reach Ayla Oasis"]>*,.vp>section[data-screen-label="Golf & Beach Club"]>*{zoom:.92}
+#whatson{padding-left:116px!important;padding-right:116px!important}
+#whatson>*{zoom:.92}
+#featured>.lg-h{zoom:.92}
