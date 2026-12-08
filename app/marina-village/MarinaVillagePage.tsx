@@ -9,10 +9,20 @@ import "./marina-village.css"
 
 const D = (n: number) => ({ ["--d" as string]: n }) as React.CSSProperties
 const chipLabels: Record<string, string> = {
-  "mv-dining": "Marina Dining", "mv-cafes": "Marina Cafes & Treats", "mv-bars": "Bars & Bites", "mv-shopping": "Shopping",
-  "mv-beauty": "Beauty, Gifts & Fitness", "mv-heritage": "Traditional / Heritage", "mv-ent": "Entertainment & Experiences",
-  "mv-health": "Health Care", "mv-services": "Services",
+  "mv-dining": "Dining", "mv-cafes": "Cafe & Treats", "mv-bars": "Bars & Bites", "mv-fashion": "Fashion",
+  "mv-ent": "Entertainment & Adventure", "mv-art": "Art & Culture", "mv-health": "Health & wellness", "mv-services": "Services",
 }
+const catHead: Record<string, [string, string, string]> = {
+  "mv-dining": ["", "Dining", ""], "mv-cafes": ["Cafe & ", "Treats", ""], "mv-bars": ["Bars & ", "Bites", ""], "mv-fashion": ["", "Fashion", ""],
+  "mv-ent": ["Entertainment & ", "Adventure", ""], "mv-art": ["Art & ", "Culture", ""], "mv-health": ["Health & ", "wellness", ""], "mv-services": ["", "Services", ""],
+}
+const catTag: Record<string, string> = { Cafe: "Cafe & Treats", Bar: "Bars & Bites", Retail: "Fashion", Experience: "Entertainment & Adventure", Heritage: "Art & Culture", Health: "Health & wellness", Service: "Services" }
+const idMap: Record<string, string> = { "mv-shopping": "mv-fashion", "mv-heritage": "mv-art" }
+const order = ["mv-dining", "mv-cafes", "mv-bars", "mv-fashion", "mv-ent", "mv-art", "mv-health", "mv-services"]
+const cats = order.map((id, i) => {
+  const src = sections.find(x => (idMap[x.id] || x.id) === id)!
+  return { ...src, id, alt: i % 2 === 1, h: catHead[id], cards: src.cards.map(c => ({ ...c, cat: catTag[c.cat] || c.cat })) }
+})
 
 function CardEl({ c, i }: { c: Card; i: number }) {
   return (
@@ -50,9 +60,9 @@ export default function MarinaVillagePage() {
           <p className="vp-rv" style={D(1)}>From world-class berthing at Ayla Marina to vibrant dining, shopping, and cultural experiences at Marina Village, this is where luxury meets everyday life. Discover Ayla’s assortment at its finest.</p>
         </section>
         <div className="mv-bar"><nav className="mv-barin" id="mv-bar" aria-label="Marina Village categories">
-          {sections.map((s, i) => <button key={s.id} className="vp-chip" aria-pressed={i === 0} data-t={s.id}>{chipLabels[s.id].replace(/^Marina /, "")}</button>)}
+          {cats.map((s, i) => <button key={s.id} className="vp-chip" aria-pressed={i === 0} data-t={s.id}>{chipLabels[s.id].replace(/^Marina /, "")}</button>)}
         </nav></div>
-        {sections.map(s => (
+        {cats.map(s => (
           <section key={s.id} className={`mv-sec${s.alt ? " alt" : ""}`} id={s.id} data-screen-label={chipLabels[s.id]}>
             <div className="mv-head">
               <div><h2 className="vp-h2 vp-rv">{s.h[0]}<em className="sw-serif">{s.h[1]}</em>{s.h[2]}</h2><p className="vp-rv" style={D(1)}>{s.p}</p></div>
@@ -62,9 +72,9 @@ export default function MarinaVillagePage() {
             <div className="mv-prog" aria-hidden="true"><i /></div>
           </section>
         ))}
-        <section className="mv-boat" id="mv-boats" data-screen-label="Boats Services">
+        <section className="mv-boat" id="mv-boats" data-screen-label="Boats services">
           <div className="mv-head">
-            <div><h2 className="vp-h2 vp-rv">Boats <em className="sw-serif">Services</em></h2><p className="vp-rv" style={D(1)}>From world-class berthing at Ayla Marina to vibrant dining, shopping, and cultural experiences at Marina Village.</p></div>
+            <div><h2 className="vp-h2 vp-rv">Boats <em className="sw-serif">services</em></h2><p className="vp-rv" style={D(1)}>From world-class berthing at Ayla Marina to vibrant dining, shopping, and cultural experiences at Marina Village.</p></div>
             <a className="vp-btn vp-rv" style={D(2)} href="/marina">Learn More About Ayla Marina<b><ArrowRight aria-hidden="true" /></b></a>
           </div>
           <div className="mv-bgrid">{boats.map((c, i) => <CardEl key={i} c={c} i={i} />)}</div>

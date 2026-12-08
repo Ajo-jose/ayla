@@ -2,7 +2,7 @@
 export default function Live() {
   return (
     <>
-<div id="livewrap" style={{ position: "relative", zIndex: "10", width: 1440, height: 3420 }}>
+<div id="livewrap" style={{ position: "relative", zIndex: "10", width: 1440, height: 2300 }}>
 <section id="live" aria-labelledby="live-h" data-screen-label="Live" style={{ position: "sticky", top: "0", width: 1440, height: 820, overflow: "hidden", background: "var(--ayla-deep)", fontFamily: "'F37 Ginger', 'Urbanist', system-ui, sans-serif", color: "#ffffff" }}>
 <video id="live-v" data-src="/assets/v/v-live.mp4" muted playsInline preload="auto" aria-hidden="true" style={{ position: "absolute", inset: "0", width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
 <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(ellipse at center, rgba(0,63,107,.38), rgba(0,63,107,.12) 70%)" }} />

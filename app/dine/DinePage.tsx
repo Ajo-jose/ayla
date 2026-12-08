@@ -10,9 +10,10 @@ import "./dine.css"
 const D = (n: number) => ({ ["--d" as string]: n }) as React.CSSProperties
 const tabs = [["all", "All"], ["hyatt", "Hyatt Regency"], ["beach", "Beach clubs"], ["golf", "Golf club"], ["marina", "Marina Village"]]
 const events = [
-  ["Full moon beach yoga", "Sat 27 Sep", "/assets/dine/a5c456fd.jpg", "0.0% 8.7%,4.2% 10.8%,8.3% 9.8%,12.5% 7.8%,16.7% 6.4%,20.8% 7.7%,25.0% 6.2%,29.2% 5.3%,33.3% 6.8%,37.5% 6.0%,41.7% 6.6%,45.8% 8.3%,50.0% 10.6%,54.2% 10.7%,58.3% 9.7%,62.5% 9.5%,66.7% 9.2%,70.8% 9.6%,75.0% 8.4%,79.2% 9.9%,83.3% 8.0%,87.5% 9.4%,91.7% 7.1%,95.8% 6.2%,100.0% 5.9%,100% 100%,0 100%"],
-  ["Junior golf clinic", "3–5 Oct", "/assets/dine/2010121f.jpg", "0.0% 8.2%,4.2% 8.7%,8.3% 9.4%,12.5% 10.6%,16.7% 10.0%,20.8% 11.7%,25.0% 9.4%,29.2% 7.2%,33.3% 6.7%,37.5% 8.5%,41.7% 6.5%,45.8% 7.9%,50.0% 8.6%,54.2% 10.3%,58.3% 9.7%,62.5% 11.0%,66.7% 12.0%,70.8% 12.0%,75.0% 12.0%,79.2% 11.0%,83.3% 12.0%,87.5% 12.0%,91.7% 12.0%,95.8% 12.0%,100.0% 11.9%,100% 100%,0 100%"],
-  ["Marina Village night market", "Every Thu", "/assets/dine/760fd888.jpg", "0.0% 9.2%,4.2% 8.1%,8.3% 6.6%,12.5% 6.6%,16.7% 5.2%,20.8% 4.6%,25.0% 4.7%,29.2% 6.6%,33.3% 6.1%,37.5% 4.5%,41.7% 5.4%,45.8% 6.5%,50.0% 8.7%,54.2% 6.4%,58.3% 7.4%,62.5% 5.8%,66.7% 5.1%,70.8% 6.8%,75.0% 6.0%,79.2% 3.8%,83.3% 3.6%,87.5% 5.3%,91.7% 5.7%,95.8% 3.3%,100.0% 3.0%,100% 100%,0 100%"],
+  ["Event title goes here", "12 Nov", "Category · Location", "/assets/4832270e23473a056a719250ca0b381a.jpg"],
+  ["Event title goes here", "24 Nov", "Category · Location", "/assets/c4a023d5c6e76ebbeba11c362135d2e9.jpg"],
+  ["Event title goes here", "3 Dec", "Category", "/assets/whatson-fire.png"],
+  ["Event title goes here", "15 Dec", "Category · Location", "/assets/2882b24b799ca7a4515f17d6e845880f.jpg"],
 ]
 
 const slides = [
@@ -83,11 +84,11 @@ export default function DinePage() {
 
         <section className="dn-wo" data-screen-label="What's on">
           <div className="dn-wohead"><h2 className="vp-h2 vp-rv">What’s <em className="sw-serif">on</em></h2><a className="about vp-rv" style={D(1)} href="/whats-on">Explore more</a></div>
-          <div className="wh-ocards dn-ocards">
-            {events.map(([t, d, img, torn], i) => (
-              <a key={t} className="wh-oc vp-rv" style={{ ["--d" as string]: i, ["--torn" as string]: `polygon(${torn})` } as React.CSSProperties} href="#">
-                <div className="wh-otop"><div className="wh-otxt"><h3>{t}</h3><p className="wh-odeal">{d}</p><span className="wh-orule" aria-hidden="true" /></div></div>
-                <div className="wh-oimg"><img src={img} alt="" loading="lazy" /><span className="wh-olink">View event<ArrowRight aria-hidden="true" /></span></div>
+          <div className="wo-grid wh-ogrid">
+            {events.map(([t, d, m, img], i) => (
+              <a key={i} className="wo-fc vp-rv" style={{ ["--d" as string]: i } as React.CSSProperties} href="/whats-on">
+                <div className="wo-fc-top"><h3>{t}</h3><p className="wo-fc-date">{d}</p><span className="wo-fc-rule" aria-hidden="true" /><p className="wo-fc-meta">{m}</p></div>
+                <div className="wo-fc-img"><img src={img} alt="" loading="lazy" /><span className="wo-fc-link">View event<ArrowRight aria-hidden="true" /></span></div>
               </a>
             ))}
           </div>
