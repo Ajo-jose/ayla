@@ -338,3 +338,7 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .vp[data-pg="marina"]>section.mr-nums[data-screen-label="At a glance"]{padding-bottom:90px!important}
 #sw-copy .stay-link{height:48px;padding:0 28px;border-radius:999px;background:#fff;color:var(--ayla-deep);font-size:16px;font-weight:500;transition:background .2s cubic-bezier(.2,0,0,1),color .2s cubic-bezier(.2,0,0,1)}
 #sw-copy .stay-link:hover{background:var(--ayla-sky);color:var(--ayla-deep)}
+/* content-only shrink: heroes/section backgrounds stay full-bleed */
+.vp>section:not(:first-of-type):not([data-screen-label="Reach Ayla Oasis"]):not([data-screen-label="Floorplans"]):not([data-screen-label="Cross-link banner"]):not([data-screen-label="Enquire"]):not([data-screen-label="Marina Village"]):not([data-screen-label="Golf & Beach Club"]):not([data-screen-label="Find Ayla Oasis"]):not([data-screen-label="Interactive map"]){padding-left:0!important;padding-right:0!important}
+.vp>section:not(:first-of-type):not([data-screen-label="Reach Ayla Oasis"]):not([data-screen-label="Floorplans"]):not([data-screen-label="Cross-link banner"]):not([data-screen-label="Enquire"]):not([data-screen-label="Marina Village"]):not([data-screen-label="Golf & Beach Club"]):not([data-screen-label="Find Ayla Oasis"]):not([data-screen-label="Interactive map"])>*{zoom:.92;width:1312px;max-width:1312px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+.vp>section{overflow-x:clip}
