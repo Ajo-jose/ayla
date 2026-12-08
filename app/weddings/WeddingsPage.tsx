@@ -14,7 +14,7 @@ export default function WeddingsPage() {
       <main className="vp" data-pg="weddings">
 
 
-<section className="mv-hero st-hero x-hero wd-hero" data-screen-label="Hero"><video data-par src="/assets/v/v-oasis.mp4" poster="/assets/2882b24b799ca7a4515f17d6e845880f.jpg" autoPlay muted loop playsInline aria-hidden="true"></video>
+<section className="mv-hero st-hero x-hero wd-hero" data-screen-label="Hero"><video data-par src="/assets/v/v-wedding.mp4" poster="/assets/2882b24b799ca7a4515f17d6e845880f.jpg" autoPlay muted loop playsInline aria-hidden="true"></video>
 <div className="mv-hc"><h1 className="mv-h1"><span className="mv-w"><span style={{ "--i": "0" } as React.CSSProperties}>Your Wedding,</span></span><span className="mv-w"><span style={{ "--i": "1" } as React.CSSProperties}><em className="sw-serif">by the Red Sea</em></span></span></h1></div>
 <div className="x-hside"><p>Beachfront, marina or garden, a wedding built around your story.</p><div className="x-hbtns"><a className="vp-btn py-w" href="#enquire" data-go="enquire">Book your venue<b><ArrowRight aria-hidden="true" /></b></a><a className="st-ghost py-gw" href="tel:+96232094000"><Phone aria-hidden="true" />Call</a></div></div>
 <span className="mv-cue" aria-hidden="true">Scroll</span></section>

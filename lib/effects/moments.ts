@@ -2,7 +2,7 @@
 export default function moments() {
 (function(){
 var ring=document.getElementById('mo-ring'),sec=document.getElementById('moments');if(!ring)return;
-var IM=['/assets/mama/mg-4.jpg','/assets/golf/gc-green.jpg','/assets/isl/ia-1.jpg','/assets/golf/gc-swing.jpg','/assets/marina/mb-3.jpg'];
+var IM=['/assets/playat/water.jpg','/assets/playat/land.jpg','/assets/playat/family.jpg','/assets/playat/adventure.jpg','/assets/playat/shop.jpg'];
 var ACTS=['Water','Land','Family','Adventure','Shop'],BODY='Body copy goes here — one or two sentences of intro for this section. Replace with real words once the content is written.';var CAPS=ACTS.concat(ACTS);
 var N=CAPS.length,STEP=26,SPAN=N*STEP,R=930,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var cards=CAPS.map(function(c,i){var d=document.createElement('article');d.className='mo-card';d.innerHTML='<div class="mo-img"><img src="'+IM[i%IM.length]+'" alt="" draggable="false"><div class="mo-reveal"><svg class="mo-rv-svg" aria-hidden="true" viewBox="0 0 320 360" preserveAspectRatio="none"></svg><div class="mo-rv-in"><h4>'+c+'</h4><p>Body copy goes here — one or two sentences of intro for this activity.</p><a class="mo-explore" href="#" draggable="false">Explore</a></div></div></div><h3>'+c+'</h3>';ring.appendChild(d);return d});
