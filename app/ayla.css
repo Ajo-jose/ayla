@@ -349,3 +349,7 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 #whatson{padding-left:116px!important;padding-right:116px!important}
 #whatson>*{zoom:.92}
 #featured>.lg-h{zoom:.92}
+/* smaller titles overall */
+.vp .vp-h2{zoom:.8}
+.vp .mv-h1,.vp .wh-t{zoom:.78}
+#whatson .wo-head h2,#featured .lg-h{zoom:.85}
