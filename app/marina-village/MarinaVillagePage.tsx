@@ -31,7 +31,7 @@ const tenants: Record<string, string[]> = {
 }
 const cats = order.map((id, i) => {
   const src = sections.find(x => (idMap[x.id] || x.id) === id)!
-  const cards = tenants[id].map((t, j) => ({ ...src.cards[j % src.cards.length], cat: chipLabels[id], t, bt: "", bc: "" }))
+  const cards = tenants[id].map((t, j) => ({ ...src.cards[j % src.cards.length], cat: chipLabels[id], t }))
   return { ...src, id, alt: i % 2 === 1, h: catHead[id], cards }
 })
 
@@ -39,7 +39,8 @@ function CardEl({ c, i }: { c: Card; i: number }) {
   return (
     <a className="mv-card vp-rv" style={{ ["--d" as string]: i, ["--torn" as string]: c.torn } as React.CSSProperties} href="#">
       <div className="mv-ctop">
-                <h3>{c.t}</h3>
+                {c.bt && <div className="mv-meta"><span className={`mv-badge ${c.bc}`}>{c.bt}</span></div>}
+        <h3>{c.t}</h3>
         <span className="mv-rule" aria-hidden="true" />
         <dl className="mv-info">
           <dt><Clock aria-hidden="true" /><span className="sw-sr">Hours</span></dt><dd>{c.hrs[0]}<br />{c.hrs[1]}</dd>

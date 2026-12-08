@@ -339,13 +339,8 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 #sw-copy .stay-link{height:48px;padding:0 28px;border-radius:999px;background:#fff;color:var(--ayla-deep);font-size:16px;font-weight:500;transition:background .2s cubic-bezier(.2,0,0,1),color .2s cubic-bezier(.2,0,0,1)}
 #sw-copy .stay-link:hover{background:var(--ayla-sky);color:var(--ayla-deep)}
 /* content-only shrink: heroes/section backgrounds stay full-bleed */
-.vp>section:not(:first-of-type):not([data-screen-label="Reach Ayla Oasis"]):not([data-screen-label="Floorplans"]):not([data-screen-label="Cross-link banner"]):not([data-screen-label="Enquire"]):not([data-screen-label="Marina Village"]):not([data-screen-label="Golf & Beach Club"]):not([data-screen-label="Find Ayla Oasis"]):not([data-screen-label="Interactive map"]){padding-left:0!important;padding-right:0!important}
-.vp>section:not(:first-of-type):not([data-screen-label="Reach Ayla Oasis"]):not([data-screen-label="Floorplans"]):not([data-screen-label="Cross-link banner"]):not([data-screen-label="Enquire"]):not([data-screen-label="Marina Village"]):not([data-screen-label="Golf & Beach Club"]):not([data-screen-label="Find Ayla Oasis"]):not([data-screen-label="Interactive map"])>*{zoom:.92;width:1312px;max-width:1312px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
-.vp>section{overflow-x:clip}
-.vp>section[data-screen-label="Floorplans"],.vp>section[data-screen-label="Cross-link banner"],.vp>section[data-screen-label="Marina Village"],.vp>section[data-screen-label="Enquire"],.vp>section[data-screen-label="Interactive map"]{padding-left:0!important;padding-right:0!important}
-.vp>section[data-screen-label="Floorplans"]>*:not(video),.vp>section[data-screen-label="Cross-link banner"]>*:not(video),.vp>section[data-screen-label="Marina Village"]>*:not(video),.vp>section[data-screen-label="Enquire"]>*:not(video),.vp>section[data-screen-label="Interactive map"]>*:not(video){zoom:.92;width:1312px;max-width:1312px;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
-.vp>section[data-screen-label="Reach Ayla Oasis"],.vp>section[data-screen-label="Golf & Beach Club"]{padding-left:116px!important;padding-right:116px!important}
-.vp>section[data-screen-label="Reach Ayla Oasis"]>*,.vp>section[data-screen-label="Golf & Beach Club"]>*{zoom:.92}
+.vp>section:not(:first-of-type){padding-left:116px!important;padding-right:116px!important}
+.vp>section:not(:first-of-type)>*:not(video){zoom:.92}
 #whatson{padding-left:116px!important;padding-right:116px!important}
 #whatson>*{zoom:.92}
 #featured>.lg-h{zoom:.92}
@@ -385,3 +380,14 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .hb-pg .on i::after{animation:hbFill 5s linear forwards}
 @keyframes hbFill{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.hb-pg .on i::after{animation:none;transform:scaleX(1)}}
+/* sliders run past the content container to the screen edge */
+.vp>section:has(>.mv-track)>*{width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+.vp>section:has(>.mv-track)>.mv-head{padding-left:126px!important;padding-right:126px!important}
+.vp>section:has(>.mv-track)>.mv-track{padding-left:126px!important;scroll-padding-left:126px!important}
+.vp>section:has(>.mv-track)>.mv-prog{margin-left:126px!important;margin-right:126px!important}
+.vp[data-pg="marina-village"] .mv-meta{justify-content:flex-end;margin-bottom:12px}
+.vp[data-pg="marina-village"] .mv-badge{height:20px;padding:0 9px;font-size:10.5px}
+.vp[data-pg="weddings-events"] section.mr-nums{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vp>section:has(>.mv-track){padding-left:0!important;padding-right:0!important}
+.vp[data-pg="marina-village"] .mv-ctop{padding-top:14px}
+.vp[data-pg="marina-village"] .mv-meta{margin-bottom:6px}
