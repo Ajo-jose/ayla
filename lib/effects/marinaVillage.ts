@@ -3,7 +3,7 @@ export default function marinaVillage() {
 var off=[];function on(t,f,o,tg){(tg||window).addEventListener(t,f,o);off.push(function(){(tg||window).removeEventListener(t,f,o)})}
 var st=document.getElementById('mv-st'),sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){st.classList.add('sw-in');sio.disconnect()}})},{threshold:.6});sio.observe(st);
 var hdr=document.getElementById('hdr'),sc=null;function onScroll(){var s=(window.scrollY||0)>60;if(s!==sc){sc=s;hdr.style.setProperty('--tint',s?'linear-gradient(to bottom, rgba(0, 95, 155, 0.8), rgba(0, 95, 155, 0))':'linear-gradient(to bottom, rgba(0, 95, 155, 0.3), rgba(0, 95, 155, 0))')}}on('scroll',onScroll,{passive:true});onScroll();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}on('resize',fit);fit();
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}on('resize',fit);fit();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.vp-rv,.vp-ri').forEach(function(el){io.observe(el)});
 document.querySelectorAll('.mv-track').forEach(function(t){var sec=t.parentNode,pv=sec.querySelector('.mv-prev'),nx=sec.querySelector('.mv-next'),pr=sec.querySelector('.mv-prog i');
 function step(){var c=t.querySelector('.mv-card');return c?c.offsetWidth+24:376}

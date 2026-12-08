@@ -93,8 +93,8 @@ requestAnimationFrame(frame);
 var hdr=document.getElementById('hdr'),sc=null;
 function onScroll(){var s=(window.scrollY||0)>60;if(s!==sc){sc=s;hdr.style.setProperty('--tint',s?'linear-gradient(to bottom, rgba(0, 95, 155, 0.8), rgba(0, 95, 155, 0))':'linear-gradient(to bottom, rgba(0, 95, 155, 0.3), rgba(0, 95, 155, 0))')}}
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}
 window.addEventListener('resize',fit);fit();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}
 })();
 }

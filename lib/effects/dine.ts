@@ -2,7 +2,7 @@
 export default function dine() {
 var off=[];function on(t,f,o,tg){(tg||window).addEventListener(t,f,o);off.push(function(){(tg||window).removeEventListener(t,f,o)})}
 var hdr=document.getElementById('hdr'),sc=null;function onScroll(){var s=(window.scrollY||0)>60;if(s!==sc){sc=s;hdr.style.setProperty('--tint',s?'linear-gradient(to bottom, rgba(0, 95, 155, 0.8), rgba(0, 95, 155, 0))':'linear-gradient(to bottom, rgba(0, 95, 155, 0.3), rgba(0, 95, 155, 0))')}}on('scroll',onScroll,{passive:true});onScroll();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}on('resize',fit);fit();
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}on('resize',fit);fit();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.vp-rv,.vp-ri').forEach(function(el){io.observe(el)});
 var g=document.getElementById('dv-grid'),cs=[].slice.call(g.children).filter(function(c){return c.classList.contains('dv-card')}),f='all',q='',em=document.getElementById('dv-empty');
 function run(){var first=cs.map(function(c){return c.getBoundingClientRect()});var n=0;

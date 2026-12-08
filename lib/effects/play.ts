@@ -2,7 +2,7 @@
 export default function play() {
 var off=[];function on(t,f,o,tg){(tg||window).addEventListener(t,f,o);off.push(function(){(tg||window).removeEventListener(t,f,o)})}
 var hdr=document.getElementById('hdr'),sc=null;function onScroll(){var s=(window.scrollY||0)>60;if(s!==sc){sc=s;hdr.style.setProperty('--tint',s?'linear-gradient(to bottom, rgba(0, 95, 155, 0.8), rgba(0, 95, 155, 0))':'linear-gradient(to bottom, rgba(0, 95, 155, 0.3), rgba(0, 95, 155, 0))')}}on('scroll',onScroll,{passive:true});onScroll();
-function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440*0.92||1)}on('resize',fit);fit();
+function fit(){document.getElementById('page').style.setProperty('--z',document.documentElement.clientWidth/1440||1)}on('resize',fit);fit();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target)}})},{threshold:.15});document.querySelectorAll('.vp-rv,.vp-ri').forEach(function(el){io.observe(el)});
 var hero=document.getElementById('wh-hero'),S=[].slice.call(hero.querySelectorAll('.wh-s')),B=[].slice.call(hero.querySelectorAll('.wh-nav button')),cur=0,lock=0;
 function go(n){if(n===cur||Date.now()<lock)return;lock=Date.now()+900;var o=S[cur],s=S[n];S.forEach(function(x){x.classList.remove('was')});o.classList.replace('on','was');o.setAttribute('aria-hidden','true');s.classList.add('on');s.setAttribute('aria-hidden','false');B[cur].classList.remove('on');B[n].classList.add('on');cur=n;var _c=document.getElementById('wh-cur');if(_c)_c.textContent='0'+(n+1);setTimeout(function(){o.classList.remove('was')},1250)}
