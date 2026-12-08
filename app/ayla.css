@@ -350,6 +350,9 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 #whatson>*{zoom:.92}
 #featured>.lg-h{zoom:.92}
 /* smaller titles overall */
-.vp .vp-h2{zoom:.8}
+.vp .vp-h2{zoom:.7}
 .vp .mv-h1,.vp .wh-t{zoom:.78}
-#whatson .wo-head h2,#featured .lg-h{zoom:.85}
+#whatson .wo-head h2,#featured .lg-h{zoom:.75}
+/* regular-weight titles */
+.vp .vp-h2,.vp .mv-h1,.vp .wh-t,.vp .mv-h1 *,.vp .wh-t *,.sw-h,.live-h,.mo-h,#whatson .wo-head h2,#featured .lg-h,.sw-h *,.live-h *,.mo-h *,.lg-h *,#whatson .wo-head h2 *{font-weight:400!important}
+.vp .sw-serif,.sw-serif{font-weight:400!important}
