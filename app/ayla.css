@@ -369,7 +369,7 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .hb-c{position:absolute;left:64px;right:64px;bottom:88px;z-index:2;height:260px}
 .hb-t{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;align-items:end;gap:64px;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 .hb-t.on{opacity:1;visibility:visible}
-.hb h1{margin:0;font-size:120px;font-weight:400;line-height:.92;letter-spacing:-.045em;color:#fff}
+.hb h1{margin:0;font-size:84px;font-weight:400;line-height:.92;letter-spacing:-.045em;color:#fff}
 .hb h1 span,.hb h1 em{display:block}
 .hb h1 .sw-serif{color:var(--ayla-sky);font-weight:400}
 .hb-s{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
