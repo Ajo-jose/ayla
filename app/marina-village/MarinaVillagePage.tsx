@@ -19,16 +19,27 @@ const catHead: Record<string, [string, string, string]> = {
 const catTag: Record<string, string> = { Cafe: "Cafe & Treats", Bar: "Bars & Bites", Retail: "Fashion", Experience: "Entertainment & Adventure", Heritage: "Art & Culture", Health: "Health & wellness", Service: "Services" }
 const idMap: Record<string, string> = { "mv-shopping": "mv-fashion", "mv-heritage": "mv-art" }
 const order = ["mv-dining", "mv-cafes", "mv-bars", "mv-fashion", "mv-ent", "mv-art", "mv-health", "mv-services"]
+const tenants: Record<string, string[]> = {
+  "mv-dining": ["Ankyra", "ديرتنا", "Pachi", "Mirchi", "7attouteh", "Cuts by the sea", "Murasaki", "La Costa Bakery"],
+  "mv-cafes": ["Mingle", "Scoops", "Melange", "راكين", "محامص و مطاحن العقاب", "رينه للحلويات", "Candy Cracker", "Anabtawi", "Jelly Fish", "Munch", "TOKAI"],
+  "mv-bars": ["La Mesa", "Bar 13", "Rovers Return", "Trio", "Tipsy Cow", "Oro"],
+  "mv-fashion": ["Royal Marine", "Royal Marine (show room)", "Royal Optical", "L'occitane", "Luxury Development company", "Hands", "Golden Boho", "the Y store", "The plug store", "SEP", "Cove", "Eira Accessoires"],
+  "mv-ent": ["Diverse Divers", "Rush Adventure Store", "Frenzi", "Rise", "Courts", "Hop on"],
+  "mv-art": ["البيت البدوي", "Aqbawi Art & Culture House", "WUJUD", "The Box", "JO Shop"],
+  "mv-health": ["Rawhi Pharmacy", "Rawhi Wellness & Emergency Center", "Power Hut"],
+  "mv-services": ["Sea Mart", "Yousef Afandi", "Calamantina", "16th Of May Ticketing Office", "Sixt", "Elite Mobile"],
+}
 const cats = order.map((id, i) => {
   const src = sections.find(x => (idMap[x.id] || x.id) === id)!
-  return { ...src, id, alt: i % 2 === 1, h: catHead[id], cards: src.cards.map(c => ({ ...c, cat: catTag[c.cat] || c.cat })) }
+  const cards = tenants[id].map((t, j) => ({ ...src.cards[j % src.cards.length], cat: chipLabels[id], t, bt: "", bc: "" }))
+  return { ...src, id, alt: i % 2 === 1, h: catHead[id], cards }
 })
 
 function CardEl({ c, i }: { c: Card; i: number }) {
   return (
     <a className="mv-card vp-rv" style={{ ["--d" as string]: i, ["--torn" as string]: c.torn } as React.CSSProperties} href="#">
       <div className="mv-ctop">
-        <div className="mv-meta"><span className="mv-cat">{c.cat}</span><span className={`mv-badge ${c.bc}`}>{c.bt}</span></div>
+        <div className="mv-meta"><span className="mv-cat">{c.cat}</span>{c.bt && <span className={`mv-badge ${c.bc}`}>{c.bt}</span>}</div>
         <h3>{c.t}</h3>
         <span className="mv-rule" aria-hidden="true" />
         <dl className="mv-info">
