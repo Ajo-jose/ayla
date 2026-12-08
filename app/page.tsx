@@ -1,5 +1,5 @@
 import Preloader from './Preloader'
-import Hero from './components/Hero'
+import Hero from './components/HeroBanner'
 import Fold2 from './components/Fold2'
 import Stay from './components/Stay'
 import Moments from './components/Moments'
