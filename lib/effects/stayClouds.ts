@@ -13,8 +13,7 @@ var st=document.getElementById('stay'),z=(st.getBoundingClientRect().width||1440
 var tp=reduce?1:Math.max(0,Math.min(1,(a0-r.top)/Math.max(1,a0-a1)));
 cp+=(tp-cp)*.06;if(Math.abs(tp-cp)<.001)cp=tp;else req();var p=cp;
 if(p>=1){cl.style.display='none';return}cl.style.display='';
-puffs.forEach(function(q){var t=Math.max(0,Math.min(1,(p-q.d)/.55));q.el.setAttribute('r',(q.R*ease(t)).toFixed(1))});
-wisps.forEach(function(w){var t=Math.max(0,Math.min(1,(p-w.d)/.55));w.el.setAttribute('opacity',(1-ease(t)).toFixed(3));w.el.setAttribute('transform','translate('+(w.dir*w.sp*ease(t)).toFixed(1)+' 0)')});}
+cl.style.opacity=(1-ease(Math.max(0,Math.min(1,p)))).toFixed(3);wisps.forEach(function(w){w.el.style.display='none'});}
 function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 })();

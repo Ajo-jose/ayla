@@ -13,8 +13,7 @@ var de=document.documentElement,maxS=Math.max(1,de.scrollHeight-vh),endTop=r.top
 if(r.top<=st0)weGo=true;else if(r.top>vh)weGo=false;
 var tp=RM||weGo?1:0;if(weGo){cp=Math.min(1,cp+1/150)}else{cp+=(tp-cp)*.2}if(Math.abs(tp-cp)<.001)cp=tp;else req();
 if(cp>=1){cl.style.display='none';return}cl.style.display='';
-puffs.forEach(function(q){q.el.setAttribute('r',(q.R*ease(clp((cp-q.d)/.5))).toFixed(1))});
-wisps.forEach(function(w){var t=ease(clp((cp-w.d)/.55));w.el.setAttribute('opacity',(1-t).toFixed(3));w.el.setAttribute('transform','translate('+(w.dir*w.sp*t).toFixed(1)+' 0)')})}
+cl.style.opacity=(1-ease(Math.max(0,Math.min(1,cp)))).toFixed(3);wisps.forEach(function(w){w.el.style.display='none'});}
 function req(){if(!tk){tk=true;requestAnimationFrame(upd)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 })();
