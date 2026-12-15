@@ -1,4 +1,4 @@
-/* F37 Ginger supplied (Thin, Light, Regular, Bold + italics). No Black file: 900 titles render in Bold until one is added.
+/* F37 Ginger supplied (Thin, Light, Regular, Bold + italics). No Black file yet: weight 900 titles render with Bold until F37Ginger-Black is added (then map it at 900 in @font-face below).
    Brandon Grotesque supplied (Thin, Light, Light Italic, Regular, Medium, Bold Italic). No upright Bold: the 700 tagline renders in Medium until one is added.
    Meno Banner supplied (Light, Italic, Bold, ExtraBold, Black + italics).
    Still missing: BoutrosART — Google fallbacks below load meanwhile. */
