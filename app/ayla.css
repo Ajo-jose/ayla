@@ -350,7 +350,7 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 #whatson .wo-head h2,#featured .lg-h{zoom:.75}
 /* regular-weight titles */
 .vp .vp-h2,.vp .mv-h1,.vp .wh-t,.vp .mv-h1 *,.vp .wh-t *,.sw-h,.live-h,.mo-h,#whatson .wo-head h2,#featured .lg-h,.sw-h *,.live-h *,.mo-h *,.lg-h *,#whatson .wo-head h2 *{font-weight:900!important}
-.vp .sw-serif,.sw-serif{font-weight:700!important}
+.vp .sw-serif,.sw-serif{font-weight:400!important}
 .st-slide h2,.lv-card h3{font-weight:900!important}
 .mo-card h3,.sw-cap h3,.wo-fc-top h3{font-weight:900!important}
 /* all headings regular weight */
@@ -366,7 +366,7 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .hb-t.on{opacity:1;visibility:visible}
 .hb h1{margin:0;font-size:90px;font-weight:900;line-height:.92;letter-spacing:-.045em;color:#fff}
 .hb h1 span,.hb h1 em{display:block}
-.hb h1 .sw-serif{color:var(--ayla-sky);font-weight:700}
+.hb h1 .sw-serif{color:var(--ayla-sky);font-weight:400}
 .hb-s{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .hb-s p{margin:0;font-size:20px;line-height:1.45;max-width:420px;font-weight:300}
 .hb-btn{display:inline-flex;align-items:center;gap:12px;height:48px;padding:0 10px 0 28px;border-radius:999px;background:#fff;color:var(--ayla-deep);font-size:16px;font-weight:500;text-decoration:none;transition:background .2s}
@@ -394,4 +394,4 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .vp[data-pg="marina-village"] .mv-meta{margin-right:-10px}
 .mo-img,.mo-img img,.mo-reveal{border-radius:0!important}
 #page h1 .sw-serif,#page h2 .sw-serif,#page h3 .sw-serif,#page h4 .sw-serif{font-weight:700!important}
-.vp[data-pg="play"] .wh-h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0}.vp[data-pg="play"] .wh-h1::before{display:none}
+#page h1 .sw-serif,#page h2 .sw-serif,#page h3 .sw-serif,#page h4 .sw-serif,#page h1 em,#page h2 em,#page h3 em,#page h4 em,#page h1 [style*="Meno Banner"],#page h2 [style*="Meno Banner"],#page h3 [style*="Meno Banner"],#page h4 [style*="Meno Banner"]{font-weight:400!important}
