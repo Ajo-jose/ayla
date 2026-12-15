@@ -140,7 +140,7 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 #preloader.pl-out{transform:translateY(-100%)}
 .pl-logo{position:absolute;left:40px;top:28px}
 .pl-num{position:absolute;right:3vw;top:2vw;display:flex;align-items:baseline;font-size:min(17vw,300px);font-weight:300;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.4)}
-.pl-num em{font-family:'Meno Banner','Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--ayla-sky);font-size:.9em;letter-spacing:-.04em}
+.pl-num em{font-family:'Meno Banner','Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:500;color:var(--ayla-aqua);font-size:.9em;letter-spacing:-.04em}
 .pl-copy{position:absolute;left:40px;bottom:56px;margin:0;max-width:min(620px,70vw);font-size:clamp(18px,1.9vw,26px);font-weight:300;line-height:1.35;color:rgba(255,255,255,.75)}
 .pl-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(153,209,220,.25)}
 .pl-bar span{display:block;height:100%;background:var(--ayla-sky);transform-origin:left}
@@ -394,4 +394,4 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .vp[data-pg="marina-village"] .mv-meta{margin-right:-10px}
 .mo-img,.mo-img img,.mo-reveal{border-radius:0!important}
 #page h1 .sw-serif,#page h2 .sw-serif,#page h3 .sw-serif,#page h4 .sw-serif{font-weight:700!important}
-#page h1 .sw-serif,#page h2 .sw-serif,#page h3 .sw-serif,#page h4 .sw-serif,#page h1 em,#page h2 em,#page h3 em,#page h4 em,#page h1 [style*="Meno Banner"],#page h2 [style*="Meno Banner"],#page h3 [style*="Meno Banner"],#page h4 [style*="Meno Banner"]{font-weight:400!important}
+#page .sw-serif,#page h1 em,#page h2 em,#page h3 em,#page h4 em,#page h1 [style*="Meno Banner"],#page h2 [style*="Meno Banner"],#page h3 [style*="Meno Banner"],#page h4 [style*="Meno Banner"]{color:var(--ayla-aqua)!important}
