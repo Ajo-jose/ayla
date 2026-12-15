@@ -397,4 +397,4 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 #page h1 .sw-serif,#page h2 .sw-serif,#page h3 .sw-serif,#page h4 .sw-serif,#page h1 em,#page h2 em,#page h3 em,#page h4 em,#page h1 [style*="Meno Banner"],#page h2 [style*="Meno Banner"],#page h3 [style*="Meno Banner"],#page h4 [style*="Meno Banner"],#page .sw-serif{font-weight:700!important}
 #page .sw-serif,#page h1 em,#page h2 em,#page h3 em,#page h4 em,#page h1 [style*="Meno Banner"],#page h2 [style*="Meno Banner"],#page h3 [style*="Meno Banner"],#page h4 [style*="Meno Banner"]{color:var(--ayla-aqua)!important}
 #page .sw-serif.on-dark,#page em.on-dark,#page [style*="Meno Banner"].on-dark{color:var(--ayla-sky)!important}
-#page .dn-cross .sw-serif,#page .dn-cross em{color:var(--ayla-blue)!important}
+#page .dn-cross .sw-serif,#page .dn-cross em{color:inherit!important}
