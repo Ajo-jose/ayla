@@ -3,8 +3,8 @@ import { useState, useRef } from "react"
 import type { ReactNode } from "react"
 import { ArrowRight } from "lucide-react"
 
-const hrefs: Record<string, string> = { "Play": "/play", "Live": "/live", "Wedding & Events": "/weddings-events", "Stay": "/stay", "Dine": "/dine", "Marina Village": "/marina-village", "What's On": "/whats-on", "Plan your visit": "/plan-your-visit" }
-const nav = ["Stay", "Play", "Live", "Dine", "Marina Village", "Wedding & Events", "What's On", "Plan your visit"]
+const hrefs: Record<string, string> = { "Play": "/play", "Live": "/live", "Wedding & Events": "/weddings-events", "Stay": "/stay", "Dine": "/dine", "Ayla Golf Club": "/golf-club", "Marina Village": "/marina-village", "What's On": "/whats-on", "Plan your visit": "/plan-your-visit" }
+const nav = ["Stay", "Play", "Live", "Dine", "Ayla Golf Club", "Marina Village", "Wedding & Events", "What's On", "Plan your visit"]
 
 type Group = { h: string; links: [string, string][] }
 type Card = { t: string; label: string; img: string; href: string }
@@ -16,7 +16,7 @@ const mega: Record<string, { groups: Group[]; cards: Card[] }> = {
   "Play": { groups: [
     { h: "Water & adventure", links: [["Inflatable Water Park", "/play"], ["Cable Wake Park", "/play"], ["Diverse Divers", "/play"], ["Rise High Ropes", "/play"]] },
     { h: "Active", links: [["The Courts", "/play"], ["Cycling", "/play"], ["Feather Trail", "/play"], ["Rush Store", "/play"]] }],
-    cards: [{ t: "Golf Club", label: "Learn more", img: "/assets/golf-tee.jpg", href: "/golf-club" }, { t: "All activities", label: "Explore", img: "/assets/4832270e23473a056a719250ca0b381a.jpg", href: "/play" }] },
+    cards: [{ t: "What's On", label: "See events", img: "/assets/whatson-fire.png", href: "/whats-on" }, { t: "All activities", label: "Explore", img: "/assets/4832270e23473a056a719250ca0b381a.jpg", href: "/play" }] },
   "Live": { groups: [
     { h: "Residences", links: [["Overview", "/live"], ["Azure Beach Apartments", "/live"], ["Golf Residences", "/live"], ["Island Apartments", "/live"]] },
     { h: "Enquire", links: [["Book a viewing", "/live"], ["Contact sales", "/contact"]] }],
@@ -24,6 +24,10 @@ const mega: Record<string, { groups: Group[]; cards: Card[] }> = {
   "Dine": { groups: [
     { h: "Eat & drink", links: [["Dining & Bars", "/dine"], ["Beach clubs", "/beach-clubs"], ["Book a table", "/dine"]] }],
     cards: [{ t: "Dining at Ayla", label: "Explore", img: "/assets/c4a023d5c6e76ebbeba11c362135d2e9.jpg", href: "/dine" }, { t: "Marina Village", label: "Learn more", img: "/assets/4832270e23473a056a719250ca0b381a.jpg", href: "/marina-village" }] },
+  "Ayla Golf Club": { groups: [
+    { h: "Play", links: [["Championship course", "/golf-club#courses"], ["Academy", "/golf-club#academy"], ["Book a tee time", "/golf-club#play"]] },
+    { h: "Club", links: [["Membership", "/golf-club#membership"], ["Events & calendar", "/golf-club#calendar"], ["Enquire", "/golf-club#enquire"]] }],
+    cards: [{ t: "Ayla Golf Club", label: "Learn more", img: "/assets/golf-tee.jpg", href: "/golf-club" }, { t: "Golf Residences", label: "Learn more", img: "/assets/c4a023d5c6e76ebbeba11c362135d2e9.jpg", href: "/live" }] },
   "Marina Village": { groups: [
     { h: "Eat & drink", links: [["Dining", "/marina-village#mv-dining"], ["Cafe & Treats", "/marina-village#mv-cafes"], ["Bars & Bites", "/marina-village#mv-bars"]] },
     { h: "Shop & explore", links: [["Fashion", "/marina-village#mv-fashion"], ["Entertainment & Adventure", "/marina-village#mv-ent"], ["Art & Culture", "/marina-village#mv-art"]] },
