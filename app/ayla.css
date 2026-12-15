@@ -394,3 +394,4 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 .vp[data-pg="marina-village"] .mv-meta{margin-right:-10px}
 .mo-img,.mo-img img,.mo-reveal{border-radius:0!important}
 #page h1 .sw-serif,#page h2 .sw-serif,#page h3 .sw-serif,#page h4 .sw-serif{font-weight:700!important}
+.vp[data-pg="play"] .wh-h1{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0}.vp[data-pg="play"] .wh-h1::before{display:none}
