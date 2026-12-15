@@ -10,9 +10,9 @@ import "./stay.css"
 const D = (n: number) => ({ ["--d" as string]: n }) as React.CSSProperties
 const intro = "From beachfront hotel rooms to marina residences, choose the way you want to stay in Aqaba. Every option sits within walking distance of the beach, the marina and Ayla Golf Club.".split(" ")
 const reach = [
-  { Icon: Ship, t: "By sea", p: "Arrive by yacht at Ayla Marina, with berths for vessels from 8 to 45 m.", img: "/assets/4832270e23473a056a719250ca0b381a.jpg" },
-  { Icon: Car, t: "By road", p: "Drive in along the Red Sea coast from Aqaba, with parking across the destination.", img: "/assets/2882b24b799ca7a4515f17d6e845880f.jpg" },
-  { Icon: Plane, t: "By air", p: "Fly into King Hussein International Airport, just 10 minutes from Ayla Oasis.", img: "/assets/location-map.jpg" },
+  { Icon: Ship, t: "By Sea", p: "Arrive by yacht at Ayla Marina, with berths for vessels from 8 to 45 m.", img: "/assets/4832270e23473a056a719250ca0b381a.jpg" },
+  { Icon: Car, t: "By Road", p: "Drive in along the Red Sea coast from Aqaba, with parking across the destination.", img: "/assets/2882b24b799ca7a4515f17d6e845880f.jpg" },
+  { Icon: Plane, t: "By Air", p: "Fly into King Hussein International Airport, just 10 minutes from Ayla Oasis.", img: "/assets/location-map.jpg" },
 ]
 const places = [
   { img: "/assets/stay/12f2f8cc.jpg", alt: "Hyatt Regency Aqaba Ayla terrace", h: ["Hyatt Regency ", "Aqaba Ayla"], p: "A full-service beachfront resort with private beach access, five dining outlets and direct access to Marina Village.", chips: ["Private beach", "Multiple pools", "Spa", "5 dining outlets", "Kids club"] },
