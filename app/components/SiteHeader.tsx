@@ -1,7 +1,7 @@
 "use client"
-import { useState, useRef } from "react"
+import { useState, useRef, useEffect } from "react"
 import type { ReactNode } from "react"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, X } from "lucide-react"
 
 const hrefs: Record<string, string> = { "Play": "/play", "Live": "/live", "Wedding & Events": "/weddings-events", "Stay": "/stay", "Dine": "/dine", "Ayla Golf Club": "/golf-club", "Marina Village": "/marina-village", "What's On": "/whats-on", "Plan your visit": "/plan-your-visit" }
 const nav = ["Stay", "Play", "Live", "Dine", "Ayla Golf Club", "Marina Village", "Wedding & Events", "What's On", "Plan your visit"]
@@ -45,14 +45,51 @@ const mega: Record<string, { groups: Group[]; cards: Card[] }> = {
     { h: "About", links: [["Sustainability", "/sustainability"], ["FAQs", "/faqs"], ["Contact", "/contact"]] }],
     cards: [{ t: "Getting here", label: "Learn more", img: "/assets/location-map.jpg", href: "/plan-your-visit" }, { t: "Sustainability", label: "Read", img: "/assets/2882b24b799ca7a4515f17d6e845880f.jpg", href: "/sustainability" }] },
 }
+const INDEX: { t: string; h: string; tag: string; k: string }[] = [
+  { t: "Hyatt Regency Aqaba Ayla", h: "/hyatt-regency", tag: "Stay", k: "hotel rooms suites book" },
+  { t: "Cloud7 Residence", h: "/stay", tag: "Stay", k: "apartments kitchenette family long stay" },
+  { t: "The Pulse", h: "/stay", tag: "Stay", k: "social stay boardwalk music" },
+  { t: "Inflatable Water Park", h: "/play", tag: "Play", k: "water kids family activities" },
+  { t: "Cable Wake Park", h: "/play", tag: "Play", k: "wakeboard water sports" },
+  { t: "Diverse Divers", h: "/play", tag: "Play", k: "diving scuba red sea" },
+  { t: "Rise High Ropes", h: "/play", tag: "Play", k: "adventure ropes course" },
+  { t: "The Courts", h: "/play", tag: "Play", k: "tennis padel sports" },
+  { t: "Cycling", h: "/play", tag: "Play", k: "bike trail" },
+  { t: "Azure Beach Apartments", h: "/azure-beach", tag: "Live", k: "residences apartments buy" },
+  { t: "Golf Residences", h: "/live", tag: "Live", k: "villas apartments buy golf" },
+  { t: "Island Apartments", h: "/live", tag: "Live", k: "residences marina buy" },
+  { t: "Dine at Ayla", h: "/dine", tag: "Dine", k: "restaurants food eat cafe bars" },
+  { t: "Ayla Golf Club", h: "/golf-club", tag: "Golf", k: "championship course greg norman tee time" },
+  { t: "Golf Membership", h: "/golf-club#membership", tag: "Golf", k: "join club annual" },
+  { t: "Golf Academy", h: "/golf-club#academy", tag: "Golf", k: "lessons coaching juniors" },
+  { t: "Beach Clubs", h: "/beach-clubs", tag: "Play", k: "beach club pool sea" },
+  { t: "Marina Village", h: "/marina-village", tag: "Marina", k: "shops dining cafes boardwalk tenants" },
+  { t: "Ayla Marina Berthing", h: "/marina", tag: "Marina", k: "berth yacht boat vessel mooring" },
+  { t: "Weddings", h: "/weddings", tag: "Weddings & Events", k: "wedding venue marry" },
+  { t: "Events & Functions", h: "/events", tag: "Weddings & Events", k: "corporate private function" },
+  { t: "Weddings & Events", h: "/weddings-events", tag: "Weddings & Events", k: "celebrate venue" },
+  { t: "What's On", h: "/whats-on", tag: "What's On", k: "events offers calendar happening" },
+  { t: "News & Updates", h: "/news", tag: "What's On", k: "latest announcements" },
+  { t: "Plan Your Visit", h: "/plan-your-visit", tag: "Plan", k: "map getting here directions visit" },
+  { t: "Sustainability", h: "/sustainability", tag: "About", k: "environment awards sdg green" },
+  { t: "FAQs", h: "/faqs", tag: "About", k: "questions help" },
+  { t: "Contact", h: "/contact", tag: "About", k: "phone email address enquire" },
+]
+const POPULAR = ["Hyatt Regency Aqaba Ayla", "Ayla Golf Club", "Marina Village", "What's On", "Weddings", "Plan Your Visit"]
 const blur = [[2, 100], [4, 85], [8, 70], [16, 55], [32, 40]]
 
 export default function SiteHeader({ children }: { children?: ReactNode }) {
   const [open, setOpen] = useState<string | null>(null)
   const t = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [sOpen, setSOpen] = useState(false)
+  const [q, setQ] = useState("")
+  const inp = useRef<HTMLInputElement | null>(null)
+  useEffect(() => { if (sOpen) { setTimeout(() => inp.current?.focus(), 60) } else setQ("") }, [sOpen])
+  const ql = q.trim().toLowerCase()
+  const results = ql ? INDEX.filter(r => (r.t + " " + r.tag + " " + r.k).toLowerCase().includes(ql)).slice(0, 7) : []
   const show = (n: string | null) => { if (t.current) clearTimeout(t.current); if (n) setOpen(n); else t.current = setTimeout(() => setOpen(null), 140) }
   return (
-    <div id="hdr" className={open ? "mm-open" : ""} onMouseLeave={() => show(null)} onKeyDown={e => { if (e.key === "Escape") setOpen(null) }} style={{ position: "sticky", top: 0, height: 0, width: 1440, zIndex: 50, fontFamily: "'F37 Ginger','Urbanist',system-ui,sans-serif", ["--tint" as string]: "linear-gradient(to bottom,rgba(0,95,155,.3),rgba(0,95,155,0))" }}>
+    <div id="hdr" className={(open || sOpen ? "mm-open" : "") + (sOpen ? " sr-on" : "")} onMouseLeave={() => show(null)} onKeyDown={e => { if (e.key === "Escape") { setOpen(null); setSOpen(false) } }} style={{ position: "sticky", top: 0, height: 0, width: 1440, zIndex: 50, fontFamily: "'F37 Ginger','Urbanist',system-ui,sans-serif", ["--tint" as string]: "linear-gradient(to bottom,rgba(0,95,155,.3),rgba(0,95,155,0))" }}>
       {children}
       <div className="gblur" aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, top: 0, height: 150, pointerEvents: "none" }}>
         <div style={{ position: "absolute", inset: 0, background: "var(--tint)" }} />
@@ -69,12 +106,26 @@ export default function SiteHeader({ children }: { children?: ReactNode }) {
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 24 }}>
           <span style={{ fontSize: 15, fontWeight: 500, whiteSpace: "nowrap" }}>EN / AR</span>
-          <button aria-label="Search" style={{ width: 32, height: 32, padding: 0, border: 0, background: "transparent", color: "inherit", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M16 16l5 5" /></svg>
+          <button aria-label={sOpen ? "Close search" : "Search"} aria-expanded={sOpen} onClick={() => { setOpen(null); setSOpen(v => !v) }} style={{ width: 32, height: 32, padding: 0, border: 0, background: "transparent", color: "inherit", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            {sOpen ? <X size={26} strokeWidth={1.6} aria-hidden="true" /> : <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M16 16l5 5" /></svg>}
           </button>
         </div>
       </nav>
       <div className="mm-bar" aria-hidden="true" />
+      <div className="sr-scrim" onClick={() => setSOpen(false)} aria-hidden="true" />
+      <div className={"sr-panel" + (sOpen ? " on" : "")} role="search" aria-hidden={!sOpen} {...(!sOpen ? { inert: "" as unknown as boolean } : {})}>
+        <form className="sr-in" onSubmit={e => { e.preventDefault(); if (results[0]) window.location.href = results[0].h }}>
+          <label className="sr-box"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M16 16l5 5" /></svg>
+            <input ref={inp} value={q} onChange={e => setQ(e.target.value)} placeholder="Search Ayla Oasis" aria-label="Search Ayla Oasis" autoComplete="off" />
+            {q && <button type="button" className="sr-clear" aria-label="Clear" onClick={() => { setQ(""); inp.current?.focus() }}><X size={20} strokeWidth={1.8} /></button>}
+          </label>
+          {ql ? (
+            <ul className="sr-res">{results.length ? results.map(r => <li key={r.t}><a href={r.h}><span>{r.t}</span><em>{r.tag}</em><ArrowRight size={18} aria-hidden="true" /></a></li>) : <li className="sr-none">No results for “{q.trim()}”. Try a place, activity or service.</li>}</ul>
+          ) : (
+            <div className="sr-pop"><h3>Popular</h3><div>{POPULAR.map(p => { const r = INDEX.find(i => i.t === p)!; return <a key={p} href={r.h}>{p}</a> })}</div></div>
+          )}
+        </form>
+      </div>
       {nav.filter(n => mega[n]).map(n => (
         <div key={n} className={"mm-panel" + (open === n ? " on" : "")} onMouseEnter={() => show(n)} aria-hidden={open !== n} {...(open !== n ? { inert: "" as unknown as boolean } : {})}>
           <div className="mm-in">
