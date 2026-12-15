@@ -45,7 +45,7 @@ a.c2-dc:hover{background:var(--ayla-deep)}a.c2-dc:hover strong,a.c2-dc:hover sma
 .c2-root .c2-hero h1,.c2-root .c2-direct strong,.c2-root .c2-routes h2,.c2-root .c2-bar h2,.c2-root .c2-pin h2,.c2-root .bc-cap strong{font-weight:400!important}
 .c2-root{font-family:'F37 Ginger','Urbanist',system-ui,sans-serif}
 .c2-root section{font-family:inherit}
-.c2-root .sw-serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500}
+.c2-root .sw-serif{font-family:var(--font-accent);font-style:italic;font-weight:500}
 .c2-root .ayla-check{display:inline-flex;align-items:center;gap:8px;font:400 16px/1.2 var(--font-sans);color:#000;cursor:pointer}
 .c2-root .ayla-check input{width:18px;height:18px;margin:0;accent-color:var(--ayla-deep);cursor:pointer}
 .c2-root .c2-dc i svg,.c2-root .c2-b i svg,.c2-root .c2-soc i svg{width:inherit;height:inherit}
