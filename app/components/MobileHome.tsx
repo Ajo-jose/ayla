@@ -72,7 +72,7 @@ export default function MobileHome() {
   const [sub, setSub] = useState<string | null>(null)
   const [solid, setSolid] = useState(false)
   const [q, setQ] = useState("")
-  const [acc, setAcc] = useState<string | null>(null)
+  const [acc, setAcc] = useState<string[]>([])
   const [ok, setOk] = useState(false)
   const tx = useRef(0)
   useEffect(() => { const t = setTimeout(() => setI(n => (n + 1) % slides.length), 5000); return () => clearTimeout(t) }, [i])
@@ -181,9 +181,11 @@ export default function MobileHome() {
           <div className="mh-stores"><a href="#"><Smartphone size={18} />App Store</a><a href="#"><Play size={18} />Google Play</a></div>
         </div>
         <div className="mh-ft-accs">
-          <div className="mh-tabs" role="tablist">{(["About", "Media"] as const).map(t => <button key={t} type="button" role="tab" aria-selected={acc === t} aria-expanded={acc === t} className={acc === t ? "on" : ""} onClick={() => setAcc(acc === t ? null : t)}><span>{t}</span><ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" /></button>)}</div>
           {([["About", [["About Ayla", "/"], ["Sustainability", "/sustainability"], ["Careers", "#"], ["Contact", "/contact"]]], ["Media", [["Service Charge", "#"], ["News", "/news"], ["Blogs", "/news"], ["FAQs", "/faqs"]]]] as [string, [string, string][]][]).map(([t, ls]) => (
-            <ul key={t} className={"mh-panel" + (acc === t ? " on" : "")} aria-hidden={acc !== t}>{ls.map(([l, h]) => <li key={l}><a href={h} tabIndex={acc === t ? 0 : -1}>{l}</a></li>)}</ul>
+            <div key={t} className={"mh-acc-row" + (acc.includes(t) ? " on" : "")}>
+              <button type="button" aria-expanded={acc.includes(t)} onClick={() => setAcc(a => a.includes(t) ? a.filter(x => x !== t) : [...a, t])}><span>{t}</span><ChevronDown size={20} strokeWidth={1.8} aria-hidden="true" /></button>
+              <ul aria-hidden={!acc.includes(t)}>{ls.map(([l, h]) => <li key={l}><a href={h} tabIndex={acc.includes(t) ? 0 : -1}>{l}</a></li>)}</ul>
+            </div>
           ))}
         </div>
         <ul className="mh-contact">

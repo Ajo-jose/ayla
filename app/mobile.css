@@ -6,10 +6,11 @@ html.mh-lock,html.mh-lock body{overflow:hidden}
 #m-page{display:block;font-family:'F37 Ginger','Urbanist',system-ui,sans-serif;color:var(--ayla-deep);background:#fff;overflow-x:clip;-webkit-text-size-adjust:100%}
 #m-page *{box-sizing:border-box}
 #m-page a{text-decoration:none;color:inherit}
-#m-page h1,#m-page h2,#m-page h3{margin:0;font-weight:900;line-height:1.05}
+:where(#m-page h1,#m-page h2,#m-page h3){margin:0;line-height:1.05}
+#m-page h1,#m-page h2,#m-page h3{font-weight:900}
 #m-page em{font-family:'Meno Banner','Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:700;color:var(--ayla-aqua)}
 #m-page .dark em,#m-page .mh-hero em,#m-page .mh-ft em{color:var(--ayla-sky)}
-#m-page p{margin:0}
+:where(#m-page p){margin:0}
 /* header + menu */
 .mh{position:fixed;top:0;left:0;right:0;height:64px;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#fff;background:linear-gradient(to bottom,rgba(0,95,155,.45),rgba(0,95,155,0));transition:background .3s}
 .mh.solid{background:var(--ayla-deep)}
@@ -118,20 +119,19 @@ html.mh-lock,html.mh-lock body{overflow:hidden}
 .mh-app-top h2{font-size:24px;line-height:1.1}.mh-app-top h2 em{font-size:24px}
 .mh-app-top p{margin-top:8px;font-size:14px;line-height:1.35;color:rgba(255,255,255,.85)}
 .mh-app-top .lbl{margin-bottom:6px}
-.mh-stores{display:flex;gap:10px;margin-top:18px}
-.mh-stores a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:1.5px solid #fff;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
-.mh-ft-accs{margin-top:36px}
-.mh-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mh-tabs button{display:flex;align-items:center;justify-content:space-between;height:48px;padding:0 18px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;background:transparent;color:#fff;font:500 15px 'F37 Ginger','Urbanist',sans-serif;transition:background .25s,color .25s}
-.mh-tabs button svg{transition:transform .3s}
-.mh-tabs button.on{background:#fff;color:var(--ayla-deep);border-color:#fff}.mh-tabs button.on svg{transform:rotate(180deg)}
-.mh-panel{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.2,0,0,1)}
-.mh-panel.on{max-height:200px;padding-top:12px}
-.mh-panel li a{display:block;padding:11px 4px;font-size:16px;border-bottom:1px solid rgba(255,255,255,.16)}
+.mh-stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.mh-stores a{flex:1 1 134px;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 14px;border:1.5px solid #fff;border-radius:999px;font-size:14px;font-weight:500;white-space:nowrap}
+.mh-ft-accs{margin-top:36px;border-bottom:1px solid rgba(255,255,255,.22)}
+.mh-acc-row{border-top:1px solid rgba(255,255,255,.22)}
+.mh-acc-row>button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:20px 0;border:0;background:transparent;color:#fff;font:500 18px 'F37 Ginger','Urbanist',sans-serif;text-align:left}
+.mh-acc-row>button svg{transition:transform .3s;color:var(--ayla-sky)}.mh-acc-row.on>button svg{transform:rotate(180deg)}
+.mh-acc-row ul{list-style:none;margin:0;padding:0;max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.2,0,0,1)}
+.mh-acc-row.on ul{max-height:260px;padding-bottom:12px}
+.mh-acc-row li a{display:block;padding:11px 0;font-size:16px;color:rgba(255,255,255,.88)}
 .mh-contact{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:16px;font-size:15px}
 .mh-contact li{display:flex;gap:12px;align-items:flex-start}.mh-contact svg{flex:none;margin-top:2px;color:var(--ayla-sky)}.mh-contact address{font-style:normal;line-height:1.4}
-.mh-reviews{display:flex;gap:10px;margin-top:28px}
-.mh-reviews a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:13px}
+.mh-reviews{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.mh-reviews a{flex:1 1 170px;display:flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 22px;border:1px solid rgba(255,255,255,.4);border-radius:999px;font-size:14px;white-space:nowrap}
 .mh-ft-bot{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,255,255,.22);display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:13px;color:rgba(255,255,255,.8)}
-.mh-ft-bot ul{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:14px}
+.mh-ft-bot ul{list-style:none;margin:10px 0 0;padding:0;display:flex;gap:26px;flex-basis:100%}.mh-ft-bot ul a{display:flex;padding:6px 0}
 }
