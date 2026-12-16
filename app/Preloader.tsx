@@ -50,6 +50,7 @@ export default function Preloader() {
   const real = useRef(0)
 
   useEffect(() => {
+    if (window.matchMedia('(max-width: 767px)').matches) { setGone(true); return } // mobile has its own layout, no heavy preload
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const t0 = performance.now()

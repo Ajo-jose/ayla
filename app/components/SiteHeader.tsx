@@ -3,12 +3,12 @@ import { useState, useRef, useEffect } from "react"
 import type { ReactNode } from "react"
 import { ArrowRight, X } from "lucide-react"
 
-const hrefs: Record<string, string> = { "Play": "/play", "Live": "/live", "Wedding & Events": "/weddings-events", "Stay": "/stay", "Dine": "/dine", "Ayla Golf Club": "/golf-club", "Marina Village": "/marina-village", "What's On": "/whats-on", "Plan your visit": "/plan-your-visit" }
-const nav = ["Stay", "Play", "Live", "Dine", "Ayla Golf Club", "Marina Village", "Wedding & Events", "What's On", "Plan your visit"]
+export const hrefs: Record<string, string> = { "Play": "/play", "Live": "/live", "Wedding & Events": "/weddings-events", "Stay": "/stay", "Dine": "/dine", "Ayla Golf Club": "/golf-club", "Marina Village": "/marina-village", "What's On": "/whats-on", "Plan your visit": "/plan-your-visit" }
+export const nav = ["Stay", "Play", "Live", "Dine", "Ayla Golf Club", "Marina Village", "Wedding & Events", "What's On", "Plan your visit"]
 
 type Group = { h: string; links: [string, string][] }
 type Card = { t: string; label: string; img: string; href: string }
-const mega: Record<string, { groups: Group[]; cards: Card[] }> = {
+export const mega: Record<string, { groups: Group[]; cards: Card[] }> = {
   "Stay": { groups: [
     { h: "Hotels", links: [["Hyatt Regency Aqaba Ayla", "/hyatt-regency"], ["Cloud7 Residence", "/stay"], ["Pulse (coming soon)", "/stay"]] },
     { h: "Plan", links: [["Book your stay", "/stay"], ["Seasonal offers", "/whats-on"]] }],
@@ -45,7 +45,7 @@ const mega: Record<string, { groups: Group[]; cards: Card[] }> = {
     { h: "About", links: [["Sustainability", "/sustainability"], ["FAQs", "/faqs"], ["Contact", "/contact"]] }],
     cards: [{ t: "Getting here", label: "Learn more", img: "/assets/location-map.jpg", href: "/plan-your-visit" }, { t: "Sustainability", label: "Read", img: "/assets/2882b24b799ca7a4515f17d6e845880f.jpg", href: "/sustainability" }] },
 }
-const INDEX: { t: string; h: string; tag: string; k: string }[] = [
+export const INDEX: { t: string; h: string; tag: string; k: string }[] = [
   { t: "Hyatt Regency Aqaba Ayla", h: "/hyatt-regency", tag: "Stay", k: "hotel rooms suites book" },
   { t: "Cloud7 Residence", h: "/stay", tag: "Stay", k: "apartments kitchenette family long stay" },
   { t: "The Pulse", h: "/stay", tag: "Stay", k: "social stay boardwalk music" },

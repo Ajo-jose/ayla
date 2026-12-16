@@ -9,6 +9,7 @@ import Duo from './components/Duo'
 import WhatsOn from './components/WhatsOn'
 import Featured from './components/Featured'
 import Footer from './components/Footer'
+import MobileHome from './components/MobileHome'
 
 export default function Home() {
   return (
@@ -25,6 +26,7 @@ export default function Home() {
         <Featured />
         <Footer />
       </div>
+      <MobileHome />
       <Preloader />
     </>
   )

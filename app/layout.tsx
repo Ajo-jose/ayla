@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './tokens.css'
 import './globals.css'
 import './ayla.css'
+import './mobile.css'
 import SerifTone from './SerifTone'
 
 export const metadata: Metadata = { title: 'Ayla — Home' }
