@@ -419,3 +419,7 @@ html{background:#fff}#page{zoom:var(--z,1)}a{color:#005f9b}a:hover{color:#003f6b
 #hdr .sr-res li a span{flex:1}#hdr .sr-res li a em{font-style:normal;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ayla-aqua);font-weight:500}
 #hdr .sr-res li a:hover{background:rgba(0,95,155,.05)}
 #hdr .sr-none{padding:24px 4px;font-size:18px;color:var(--ayla-slate)}
+/* Weddings & Events stacked panels: background runs edge to edge, only the card shrinks */
+.vp>section.bq-st:not(:first-of-type){padding-inline:0!important}
+.vp>section.bq-st:not(:first-of-type)>.bq-p{zoom:1!important}
+.vp .bq-st .bq-cd{zoom:.92}
